@@ -222,17 +222,6 @@ if st.session_state.p5_results is not None:
                 })
         st.dataframe(rows, use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**（蓝色）：标准内点法严格要求可行初值。从不可行点出发时，
-  **必须先执行 Phase I** 寻找可行点（图中蓝色路径的第一段），然后才能启动主算法。
-  这增加了额外计算开销，Phase I 的迭代次数可能相当可观。
-- **外点法**（红色）：天然接受不可行初值，直接从外部出发，
-  惩罚项自动驱动迭代向可行域移动。初值越不可行惩罚越大修正力越强。实现最简单。
-- **乘子法**（绿色）：同样接受不可行初值。第一次外层迭代等效于外点法
-  （$\lambda^0=0$），随后乘子更新迅速改善精度，兼顾速度与精度。
-""")
-
     # ── Auto-play ────────────────────────────────────────────────────────────
     if auto and st.session_state.p5_step < max_step:
         delay = {"快 (0.15s)": 0.15, "中 (0.3s)": 0.3, "慢 (0.6s)": 0.6}.get(

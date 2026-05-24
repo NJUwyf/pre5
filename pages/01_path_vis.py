@@ -136,16 +136,6 @@ if st.session_state.p1_results is not None:
     with st.expander("📋 最终统计（全部迭代完成后的结果）", expanded=False):
         st.dataframe(build_stats_rows(results), use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**（蓝色）：始终在圆内运行，路径完全在可行域内。沿中心路径平滑趋近边界，
-  外层迭代步数少，但接近边界时步长变短（$\mu \to 0$ 时逼近速率 $O(\mu)$）。
-- **外点法**（红色）：从外部出发，早期有较大的约束违反，随着惩罚参数 $\sigma$ 增大逐渐趋向可行域。
-  最终精度受限于 $\sigma$ 不能无限大（逼近速率 $O(1/\sigma)$）。
-- **乘子法**（绿色）：从外部出发但乘子更新使收敛更快。最终 $\sigma$ 无需达到很大，
-  约束违反和精度均优于外点法。乘子 $\lambda^k \to \lambda^*$ 精确捕捉活跃约束。
-""")
-
     # ── Auto-play ────────────────────────────────────────────────────────────
     if auto and st.session_state.p1_step < max_step:
         delay = {"快 (0.15s)": 0.15, "中 (0.3s)": 0.3, "慢 (0.6s)": 0.6}.get(

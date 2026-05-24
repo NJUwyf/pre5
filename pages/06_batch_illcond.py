@@ -134,11 +134,4 @@ if st.session_state.p6_results is not None:
         })
     st.dataframe(threshold_rows, use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**：约束近线性相关时 KKT 系统条件数 $\to \infty$，Newton 步数值误差大。
-  简单实现未包含 inertia correction，中等病态即可能失败。
-- **外点法**：惩罚项 Hessian 条件数以 $O(\sigma \cdot \kappa(A)^2)$ 增长，**病态被放大**，表现最差。
-- **乘子法**：增广拉格朗日 Hessian 在乘子收敛时条件数有界。
-  **三种方法中鲁棒性最强**，在较高条件数下仍可保持成功率。
-""")
+

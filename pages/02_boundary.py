@@ -76,14 +76,5 @@ if st.session_state.p2_results is not None:
     st.subheader("详细统计")
     st.dataframe(build_stats_rows(results), use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**：最优解在边界上，内点法要求严格内点条件，因此迭代点沿中心路径趋近但**永不到达**边界。
-  当 $\mu \to 0$ 时以 $O(\mu)$ 速率逼近，后期收敛减慢（线性阶段）。
-- **外点法**：惩罚函数在 $g(x)=0$ 处梯度不连续，惩罚项 $\max(0,g)^2$ 的二阶导在边界处不存在。
-  逼近边界的速率为 $O(1/\sigma)$，高精度需要极大的 $\sigma$。
-- **乘子法**：乘子 $\lambda^k \to \lambda^*$ 精确捕捉活跃约束贡献，即使 $\sigma$ 有限也能精确定位边界最优解。
-  这是 ALM 相对于外点法的核心优势。
-""")
 else:
     st.info("点击上方按钮开始演示。")

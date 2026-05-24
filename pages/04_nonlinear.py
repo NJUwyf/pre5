@@ -136,17 +136,6 @@ if st.session_state.p4_results is not None:
     with st.expander("📋 最终统计（全部迭代完成）", expanded=False):
         st.dataframe(build_stats_rows(results), use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**（蓝色）：需要计算约束 Hessian $\nabla^2 g_i$ 并在 Newton 步中包含约束曲率项。
-  完整利用二阶信息，理论上局部收敛最快，但对非线性约束的 Hessian 计算代价高。
-  路径从 $(0.1, 1.0)$ 出发（严格可行），沿非线性可行域内部趋近 $(1,1)$。
-- **外点法**（红色）：惩罚项 Hessian 在 $g(x)=0$ 处不连续，完全忽略约束曲率信息。
-  梯度在非线性约束边界附近变化剧烈，步长控制困难，可能发生振荡。
-- **乘子法**（绿色）：通过乘子估计隐式捕获约束曲率，无需显式计算约束 Hessian。
-  增广拉格朗日的 Hessian 包含曲率贡献，使用拟牛顿法（BFGS）鲁棒性较好。
-""")
-
     # ── Auto-play ────────────────────────────────────────────────────────────
     if auto and st.session_state.p4_step < max_step:
         delay = {"快 (0.15s)": 0.15, "中 (0.3s)": 0.3, "慢 (0.6s)": 0.6}.get(

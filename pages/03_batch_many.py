@@ -137,12 +137,4 @@ if st.session_state.p3_batch_results is not None:
         })
     st.dataframe(rows, use_container_width=True, hide_index=True)
 
-    with st.expander("🔍 分析与结论", expanded=True):
-        st.markdown(r"""
-- **内点法**：每次迭代需构建含 $m$ 个对偶变量的子问题，$m$ 大时每步代价上升；
-  但对线性约束（Hessian $=0$），KKT 系统可化简。
-- **外点法**：每步梯度遍历违反约束即可，对 $m$ 扩展性好；
-  但随着 $\sigma$ 增大时病态加剧（条件数 $O(\sigma)$），内层需要更多迭代。
-- **乘子法**：乘子更新只需 $O(m)$，内层子问题条件数受控（$\sigma$ 不需极大），
-  在大规模问题上通常整体最优。活跃约束的乘子自然收敛到正值，非活跃的归零。
-""")
+
