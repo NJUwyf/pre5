@@ -10,6 +10,53 @@ from viz import build_2d_path_figure, build_convergence_figure, METHOD_LABELS
 
 st.set_page_config(page_title="不可行初值", page_icon="🚀", layout="wide")
 
+mdtext=r"""
+## 1. 阶段 I：寻找一个可行内点
+
+内点法在处理不可行初值时，首先求解一个**辅助问题**（Phase I 问题），目标是**最小化约束违反程度**，同时保持所有约束（及一个松弛变量）严格成立。
+
+### 1.1 构造辅助问题
+
+对圆约束引入松弛变量 $s \geq 0$，将其改写为  
+
+$$
+x_1^2 + x_2^2 - s \leq 4.
+$$
+
+辅助问题为  
+
+$$
+\begin{aligned}
+\min_{x_1,x_2,s} \quad & s \\[1mm]
+\text{s.t.} \quad & x_1^2 + x_2^2 - s \leq 4, \\
+& x_1 \geq 0,\; x_2 \geq 0,\; s \geq 0.
+\end{aligned}
+$$
+
+该问题的可行域比原问题宽松。对于初始点 $(3,3)$，取  
+
+$$
+s = 3^2 + 3^2 - 4 = 14,
+$$
+
+则 $(3,3,14)$ 满足所有约束，且 $s>0$（严格不等式成立）。
+
+### 1.2 用内点法求解辅助问题
+
+现在对辅助问题应用内点法（例如对数障碍法），从严格可行的初始点 $(3,3,14)$ 开始迭代。辅助问题的目标函数是线性的，约束是凸的，内点法会沿着**中心路径**逐步减小 $s$，同时保持 $x_1>0,\;x_2>0,\;s>0$。
+
+随着迭代进行，$s \to 0$，同时 $(x_1,x_2)$ 会移动到原问题的可行域内部。最终我们可以得到一个原问题的**严格内点**，例如  
+
+$$
+x_{\text{feas}} = (1,\;1) \quad (\text{检验：}1^2+1^2=2<4,\;x_i>0).
+$$
+
+## 2. 阶段 II：从内点出发求解原问题
+
+获得 $x_{\text{feas}}$ 后，切换回原问题，使用标准的内点法（如对数障碍法或原始‑对偶内点法）。
+
+"""
+
 st.markdown("""
 <style>
 .katex-display > .katex { font-size: 1.7em !important; }
@@ -229,6 +276,7 @@ if st.session_state.p5_results is not None:
         time.sleep(delay)
         st.session_state.p5_step += 1
         st.rerun()
+    st.markdown(mdtext)
 
 else:
     st.info("👆 选择不可行程度后，点击上方按钮运行。使用 **▶ 下一步** 观察 Phase I → 主算法全过程。")

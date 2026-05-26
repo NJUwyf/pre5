@@ -10,6 +10,20 @@ from viz import build_2d_path_figure, build_convergence_figure, build_stats_rows
 
 st.set_page_config(page_title="路径可视化对比", page_icon="🗺️", layout="wide")
 
+mdtext=r"""
+假设外层的障碍参数固定为 $\mu$（比如 $\mu = 0.1$），我们需要求解：
+
+$$
+\min \; f(x) - \mu \sum \ln(-g(x))
+$$
+
+这个子问题要用牛顿法求解。图中的**每一个蓝色节点**代表：
+
+> **在当前的 $\mu$ 下，做完一次【牛顿方向计算 + 线搜索（确定步长）】后，临时到达的位置点。**
+
+不是外层 $\mu$ 的更新，**是内层求解器为了走到该 $\mu$ 下的最优解，中间迈出的一步**。
+"""
+
 st.markdown("""
 <style>
 .katex-display > .katex { font-size: 1.7em !important; }
@@ -143,6 +157,6 @@ if st.session_state.p1_results is not None:
         time.sleep(delay)
         st.session_state.p1_step += 1
         st.rerun()
-
+    st.markdown(mdtext)
 else:
     st.info("👆 点击上方按钮运行三种算法，然后使用 **▶ 下一步** 按钮逐步观察迭代过程。")
