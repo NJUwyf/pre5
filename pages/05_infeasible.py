@@ -130,10 +130,10 @@ if run:
         else:
             s_bar = None
 
-        _, s_pen = alm_method(prob, x0_start,
+        _, s_pen = penalty_method(prob, x0_start,
                                   sigma0=1.0, beta=8.0, tol=1e-6,
                                   max_outer=50, max_inner=200)
-        _, s_alm = penalty_method(prob, x0_start,
+        _, s_alm = alm_method(prob, x0_start,
                               sigma0=1.0, beta=4.0, tol=1e-6,
                               max_outer=30, max_inner=200)
 
