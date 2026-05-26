@@ -80,13 +80,13 @@ if run:
                                           mu0=1.0, tau=0.5, tol=1e-4,
                                           max_outer=20, max_inner=100, track_path=False)
                 elif method_key == "penalty":
-                    _, s = penalty_method(prob, prob["x0_infeasible"],
-                                          sigma0=1.0, beta=5.0, tol=1e-4,
-                                          max_outer=25, max_inner=100, track_path=False)
-                else:
                     _, s = alm_method(prob, prob["x0_infeasible"],
-                                      sigma0=1.0, beta=3.0, tol=1e-4,
-                                      max_outer=20, max_inner=100, track_path=False)
+                                      sigma0=1.0, beta=5.0, tol=1e-4,
+                                      max_outer=25, max_inner=100, track_path=False)
+                else:
+                    _, s = penalty_method(prob, prob["x0_infeasible"],
+                                          sigma0=1.0, beta=3.0, tol=1e-4,
+                                          max_outer=20, max_inner=100, track_path=False)
                 elapsed = time.perf_counter() - t_start
                 bp.record(method_key, elapsed, s["final_obj"], s["final_violation"])
             except Exception:
@@ -136,5 +136,3 @@ if st.session_state.p3_batch_results is not None:
             "平均违反": f"{summ[method]['avg_violation']:.2e}",
         })
     st.dataframe(rows, use_container_width=True, hide_index=True)
-
-
